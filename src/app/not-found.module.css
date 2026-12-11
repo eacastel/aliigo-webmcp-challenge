@@ -138,9 +138,9 @@
   min-height: 360px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   overflow: hidden;
-  padding: 28px;
+  padding: 24px;
   border: 1px solid rgba(132, 201, 173, .28);
   border-radius: 8px;
   color: white;
@@ -148,47 +148,124 @@
   box-shadow: 16px 16px 0 rgba(132, 201, 173, .28);
 }
 
-.signal::before {
-  position: absolute;
-  top: 28px;
-  right: 28px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  content: "";
-  background: var(--aliigo);
-  box-shadow: 0 0 0 6px rgba(132, 201, 173, .13);
-}
-
-.signal > span {
-  color: var(--aliigo);
-  font-family: "Nunito", sans-serif;
-  font-size: clamp(92px, 12vw, 148px);
-  font-weight: 900;
-  letter-spacing: -.08em;
-  line-height: .78;
-}
-
-.signal > div {
-  padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, .16);
-}
-
-.signal i {
-  width: 48px;
-  height: 3px;
-  display: block;
-  margin-bottom: 13px;
-  background: var(--aliigo);
-}
-
-.signal p {
+.signalLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: #d3e6e0;
   font-family: "Nunito", sans-serif;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 900;
   letter-spacing: .08em;
   text-transform: uppercase;
+}
+
+.signalLabel i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--aliigo);
+  box-shadow: 0 0 0 5px rgba(132, 201, 173, .13);
+}
+
+.routeMap {
+  width: 100%;
+  height: auto;
+  margin-block: 4px 2px;
+  overflow: visible;
+  font-family: "Nunito", sans-serif;
+}
+
+.activeRoute,
+.missingRoute {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.activeRoute { stroke: var(--aliigo); }
+.missingRoute { stroke: #72948c; stroke-dasharray: 6 8; }
+
+.knowledgeNode rect,
+.toolNode rect,
+.actionNode rect,
+.missingNode rect {
+  stroke-width: 1;
+}
+
+.knowledgeNode rect,
+.toolNode rect,
+.actionNode rect {
+  fill: #0a4b46;
+  stroke: rgba(132, 201, 173, .48);
+}
+
+.knowledgeNode circle,
+.knowledgeNode path,
+.toolNode path,
+.actionNode path {
+  fill: none;
+  stroke: var(--aliigo);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.knowledgeNode text,
+.toolNode text,
+.actionNode text {
+  fill: white;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.knowledgeNode .nodeDetail,
+.toolNode .nodeDetail,
+.actionNode .nodeDetail {
+  fill: #a9c8bf;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .06em;
+}
+
+.missingNode rect {
+  fill: rgba(255, 255, 255, .035);
+  stroke: #72948c;
+  stroke-dasharray: 5 5;
+}
+
+.missingNode text {
+  fill: var(--aliigo);
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.routeBreak {
+  fill: none;
+  stroke: #e6a894;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.routePulse {
+  fill: #d9fff0;
+  filter: drop-shadow(0 0 5px var(--aliigo));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: route-pulse 2.4s ease-in-out infinite;
+}
+
+.signal figcaption {
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, .16);
+  color: #d3e6e0;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+@keyframes route-pulse {
+  0%, 100% { opacity: .5; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.25); }
 }
 
 .footer {
@@ -247,8 +324,7 @@
   .explanation { margin-top: 21px; font-size: 16px; }
   .actions { align-items: stretch; flex-direction: column; margin-top: 28px; }
   .primaryAction, .secondaryAction { width: 100%; }
-  .signal { min-height: 260px; padding: 22px; }
-  .signal::before { top: 22px; right: 22px; }
+  .signal { min-height: 300px; padding: 18px; }
   .footer { min-height: 116px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 6px; }
 }
 
@@ -257,4 +333,6 @@
   .secondaryAction {
     transition-duration: .01ms;
   }
+
+  .routePulse { animation: none; }
 }

@@ -7,6 +7,7 @@ test("unknown routes return the branded recovery experience with a real 404", as
   expect(response?.status()).toBe(404);
   expect(new URL(page.url()).pathname).toBe(missingPath);
   await expect(page.getByRole("heading", { name: "This route isn’t part of the action layer." })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Aliigo Action Layer route map" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Return to the experiment" })).toHaveAttribute("href", "/");
   await expect(page.getByRole("link", { name: "Open diagnostics" })).toHaveAttribute("href", "/diagnostics");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
