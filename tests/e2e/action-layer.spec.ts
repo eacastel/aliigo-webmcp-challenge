@@ -6,6 +6,7 @@ test.beforeEach(async ({ page }) => {
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Make a business usable/ })).toBeVisible();
+  await expect(page.getByRole("contentinfo")).toContainText("Aliigo Action Layer");
   (page as typeof page & { __errors?: string[] }).__errors = errors;
 });
 
@@ -35,6 +36,7 @@ test("diagnostics explains unsupported WebMCP and lists tools", async ({ page })
   await expect(page.getByRole("heading", { name: "WebMCP diagnostics" })).toBeVisible();
   await expect(page.getByText("WebMCP is not enabled in this browser.")).toBeVisible();
   await expect(page.getByText("prepare_booking", { exact: true })).toBeVisible();
+  await expect(page.getByRole("contentinfo")).toContainText("Aliigo Action Layer");
 });
 
 test("layout fits the active viewport", async ({ page }) => {

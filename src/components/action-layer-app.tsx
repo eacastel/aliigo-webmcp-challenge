@@ -5,6 +5,7 @@ import { useState, type CSSProperties } from "react";
 import { useActionLayer } from "@/app/providers";
 import { BrandMark } from "./brand-mark";
 import { BusinessSwitcher } from "./business-switcher";
+import { SiteFooter } from "./site-footer";
 
 export function ActionLayerApp() {
   const { selected, business, tools, webmcp, activity, prepared, runTool, confirmPrepared, reset } = useActionLayer();
@@ -23,11 +24,12 @@ export function ActionLayerApp() {
         await runTool("check_artwork_requirements", { productId: "event-postcards", artworkSupplied: true });
         await runTool("prepare_quote_request", { productId: "event-postcards", quantity: 500, size: "A6", stockId: "silk-350", artworkSupplied: true, neededBy: "2026-09-11" });
       }
-    } catch (reason) { setError(reason instanceof Error ? reason.message : "The demonstration could not run."); }
+    } catch (reason) { setError(reason instanceof Error ? reason.message : "The scenario could not run."); }
     finally { setRunning(false); }
   }
 
-  return <main>
+  return <>
+    <main>
     <header className="site-header shell">
       <Link className="brand" href="/"><BrandMark /><span className="product-name">Action Layer</span></Link>
       <div className="header-links"><span className={webmcp.available ? "status-pill live" : "status-pill"}><b>Agent-ready</b><span>{webmcp.available ? `${tools.length} WebMCP tools available` : `${tools.length} WebMCP tools built in`}</span></span><Link href="/diagnostics">Diagnostics</Link></div>
@@ -46,7 +48,7 @@ export function ActionLayerApp() {
           <p className="business-promise">{business.promise}</p>
           <div className="offering-grid">{business.offerings.map((offering, index) => <article className={index === 0 ? "offering featured" : "offering"} key={offering.id}><div><p>{index === 0 ? "Recommended path" : "Approved option"}</p><h3>{offering.name}</h3><span>{offering.summary}</span></div><strong>{offering.priceLabel}</strong></article>)}</div>
           <div className="prompt-card"><span className="prompt-icon">✦</span><div><p>Give this task to an agent</p><blockquote>{selected === "luma" ? "I have back tension and want something Friday afternoon under €100. Find an appropriate service and prepare the best option for me." : "I need 500 premium event postcards for next Friday. I have artwork but don’t know which stock to choose. Prepare a quote request."}</blockquote></div></div>
-          <div className="simulation-callout"><div><p>See the prepared state</p><span>The preview runs the same bounded handlers in clearly labeled simulation mode.</span></div><button className="primary-button" type="button" onClick={runScenario} disabled={running}>{running ? "Preparing…" : "Simulate agent flow"}</button></div>
+          <div className="simulation-callout"><div><p>See the prepared state</p><span>This control uses the same bounded handlers in clearly labeled simulation mode.</span></div><button className="primary-button" type="button" onClick={runScenario} disabled={running}>{running ? "Preparing…" : "Simulate agent flow"}</button></div>
           {error && <p className="error-message" role="alert">{error}</p>}
         </section>
 
@@ -61,6 +63,7 @@ export function ActionLayerApp() {
     </section>
 
     <section className="trust-section shell"><p className="section-label">Designed for trust</p><div className="trust-grid"><article><span>01</span><h3>Approved facts</h3><p>Results identify the business-approved source and review date for important facts.</p></article><article><span>02</span><h3>Narrow actions</h3><p>No arbitrary commands or URLs. Each capability is bounded to the selected business.</p></article><article><span>03</span><h3>Human confirmation</h3><p>Agents prepare consequential actions; people review and complete them in the visible UI.</p></article></div></section>
-    <footer className="site-footer shell"><div><BrandMark /><p><b>Aliigo Action Layer</b><span>An independent 2026 WebMCP Challenge experiment.</span></p></div><div><Link href="/diagnostics">WebMCP diagnostics</Link><a href="https://github.com/eacastel/aliigo-webmcp-challenge">Source code</a></div></footer>
-  </main>;
+    </main>
+    <SiteFooter />
+  </>;
 }

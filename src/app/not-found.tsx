@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
+import { SiteFooter } from "@/components/site-footer";
 import styles from "./not-found.module.css";
 
 export default function NotFound() {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link className={styles.brand} href="/" aria-label="Aliigo Action Layer home">
@@ -15,7 +16,7 @@ export default function NotFound() {
         </div>
       </header>
 
-      <section className={styles.content} aria-labelledby="not-found-title">
+      <main className={styles.content} aria-labelledby="not-found-title">
         <div className={styles.copy}>
           <p className={styles.kicker}>404 · Page not found</p>
           <h1 id="not-found-title">This route isn’t part of the action layer.</h1>
@@ -90,12 +91,9 @@ export default function NotFound() {
             Knowledge and capabilities still flow. This page&apos;s route does not.
           </figcaption>
         </figure>
-      </section>
+      </main>
 
-      <footer className={styles.footer}>
-        <p>Aliigo Action Layer</p>
-        <span>Built for people. Ready for their agents.</span>
-      </footer>
-    </main>
+      <SiteFooter />
+    </div>
   );
 }

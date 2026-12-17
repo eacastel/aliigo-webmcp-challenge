@@ -268,30 +268,9 @@
   50% { opacity: 1; transform: scale(1.25); }
 }
 
-.footer {
-  width: min(1280px, calc(100% - 64px));
-  min-height: 88px;
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-inline: auto;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.footer p {
-  color: var(--forest);
-  font-family: "Nunito", sans-serif;
-  font-weight: 900;
-}
-
 @media (max-width: 780px) {
   .headerInner,
-  .content,
-  .footer {
+  .content {
     width: min(100% - 40px, 1280px);
   }
 
@@ -310,8 +289,7 @@
 
 @media (max-width: 520px) {
   .headerInner,
-  .content,
-  .footer {
+  .content {
     width: min(100% - 28px, 1280px);
   }
 
@@ -325,7 +303,6 @@
   .actions { align-items: stretch; flex-direction: column; margin-top: 28px; }
   .primaryAction, .secondaryAction { width: 100%; }
   .signal { min-height: 300px; padding: 18px; }
-  .footer { min-height: 116px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
